@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Lane — Spot the Difference</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="hud">
+  <div class="brand">
+    <h1>Lantern Lane</h1>
+    <p class="tagline">Spot the difference</p>
+  </div>
+  <div class="stat" id="stat-scene">
+    <span class="stat-label">Scene</span>
+    <span class="stat-value" id="scene-name">Bakery Morning</span>
+  </div>
+  <div class="stat" id="stat-remaining">
+    <span class="stat-label">Still to find</span>
+    <span class="stat-value big" id="remaining">7</span>
+  </div>
+  <div class="stat">
+    <span class="stat-label">Found</span>
+    <span class="stat-value" id="found-count">0 / 7</span>
+  </div>
+  <div class="stat">
+    <span class="stat-label">Time</span>
+    <span class="stat-value" id="timer">3:00</span>
+  </div>
+  <div class="stat">
+    <span class="stat-label">Hearts</span>
+    <span class="stat-value" id="hearts">♥♥♥</span>
+  </div>
+  <div class="stat">
+    <span class="stat-label">Score</span>
+    <span class="stat-value" id="score">0</span>
+  </div>
+</header>
+
+<div id="timebar" aria-hidden="true"><div id="timebar-fill"></div></div>
+
+<main id="stage">
+  <figure class="panel">
+    <figcaption>Original — click the differences</figcaption>
+    <div class="canvas-wrap">
+      <canvas id="panel-left" width="640" height="480"></canvas>
+    </div>
+  </figure>
+  <figure class="panel">
+    <figcaption>Changed — click the differences</figcaption>
+    <div class="canvas-wrap">
+      <canvas id="panel-right" width="640" height="480"></canvas>
+    </div>
+  </figure>
+  <div id="overlay" hidden>
+    <div class="overlay-card">
+      <h2 id="overlay-title">Scene clear!</h2>
+      <p id="overlay-text"></p>
+      <div class="overlay-actions">
+        <button id="overlay-next" type="button">Next scene</button>
+        <button id="overlay-replay" type="button">Play again</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<nav id="controls">
+  <div id="scene-picker" role="group" aria-label="Choose a scene"></div>
+  <div class="control-buttons">
+    <button id="btn-hint" type="button">Hint <span id="hints-left">(3)</span></button>
+    <button id="btn-magnifier" type="button" aria-pressed="false">Magnifier</button>
+    <button id="btn-restart" type="button">Restart scene</button>
+    <button id="btn-mute" type="button" aria-pressed="false">Sound on</button>
+  </div>
+  <p id="message" aria-live="polite">Find all 7 differences before the time runs out. Wrong clicks cost a heart.</p>
+  <p class="keys">Keys: <kbd>1</kbd>–<kbd>4</kbd> scene · <kbd>H</kbd> hint · <kbd>M</kbd> magnifier · <kbd>R</kbd> restart</p>
+</nav>
+
+<canvas id="lens" width="220" height="220" hidden></canvas>
+
+<script type="module" src="src/game.js"></script>
+</body>
+</html>
